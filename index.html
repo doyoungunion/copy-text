@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>사진 + 문구 복사</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+    background: #f3f4f8;
+    height: 100vh;
+    margin: 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+  }
+
+  .card {
+    width: 360px;
+    background: #fff;
+    border-radius:18px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.09);
+    overflow: hidden;
+    text-align:center;
+  }
+
+  .photo {
+    width:100%;
+    display:block;
+    object-fit: cover;
+  }
+
+  .content {
+    padding:20px;
+  }
+
+  button.copy-btn {
+    width:100%;
+    padding:14px 0;
+    border:none;
+    background: #3f2b96;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.25s;
+  }
+
+  button.copy-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+</style>
+
+</head>
+<body>
+
+<div class="card">
+  <img src="https://i.imgur.com/V2jNAvM.png" class="photo" alt="사진">
+
+  <div class="content">
+    <button class="copy-btn" onclick="copyText()">문구 복사하기</button>
+  </div>
+</div>
+
+<script>
+function copyText() {
+  const text = "나의 꿈을 찾고 너의 꿈을 응원하며 미래에서 기다릴게";
+
+  // 최신 방식 (HTTPS에서 작동)
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert("문구가 복사되었습니다!");
+    }).catch(() => {
+      fallbackCopy(text);
+    });
+  } 
+  else {
+    fallbackCopy(text);
+  }
+}
+
+// 아이폰/구형 브라우저 호환 복사
+function fallbackCopy(text) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = 0;
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+
+  try {
+    document.execCommand("copy");
+    alert("문구가 복사되었습니다!");
+  } catch (err) {
+    alert("복사 실패… 직접 복사해주세요 😢");
+  }
+
+  document.body.removeChild(textarea);
+}
+</script>
+
+</body>
+</html>
